@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload an electricity bill | HomeView</title>
+<style>
+  :root{--blue:#006aff;--blue-dark:#0d4599;--ink:#2a2a33;--muted:#596b82;--line:#d1d1d5;--bg-soft:#f7f7f7;--green:#0a7a3e;--green-soft:#e6f4ec;--red:#c0362c;--red-soft:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg-soft);font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--blue);text-decoration:none}
+  header.site{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;border-bottom:1px solid var(--line);background:#fff}
+  header nav{display:flex;gap:24px;font-weight:600}
+  header nav{align-self:stretch;align-items:center}
+  header nav a{color:var(--ink);padding:20px 0}
+  header nav a.active{color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--blue);letter-spacing:-.5px}
+  .mock-tag{font-size:11px;font-weight:700;background:#ffe9a8;color:#6b4e00;padding:2px 8px;border-radius:10px;margin-left:8px}
+
+  main{flex:1;display:flex;justify-content:center;padding:48px 20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.06);width:100%;max-width:560px;padding:32px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+  .lede{color:var(--muted);margin:0 0 24px}
+
+  .drop{border:2px dashed #b4c3d6;border-radius:12px;padding:36px 20px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s;background:#fafcff}
+  .drop:hover,.drop:focus-visible{border-color:var(--blue);outline:none}
+  .drop.over{border-color:var(--blue);background:#eef5ff}
+  .drop .ic{width:52px;height:52px;border-radius:50%;background:#e8f1ff;display:grid;place-items:center;margin:0 auto 12px}
+  .drop b{font-size:16px}
+  .drop .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .linkish{color:var(--blue);font-weight:700}
+
+  .file{display:none;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .file .doc{width:40px;height:48px;border-radius:6px;background:#e8f1ff;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--blue);flex:none}
+  .file .info{flex:1;min-width:0}
+  .file .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file .size{font-size:12px;color:var(--muted)}
+  .bar{height:6px;background:#eee;border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--blue);transition:width .15s}
+  .x{border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:6px}
+  .x:hover{background:#f0f0f0}
+
+  .err{display:none;margin-top:12px;background:var(--red-soft);color:var(--red);border-radius:8px;padding:10px 12px;font-size:14px}
+
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-size:14px}
+  .consent input{margin-top:4px;accent-color:var(--blue);width:16px;height:16px}
+
+  .btn{display:block;width:100%;padding:13px;border-radius:8px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .btn:hover:not(:disabled){background:var(--blue-dark)}
+  .btn:disabled{background:#a9c7f5;cursor:not-allowed}
+
+  .secure{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted)}
+  .secure span{display:flex;gap:5px;align-items:center}
+
+  .done{display:none;text-align:center;padding:12px 0}
+  .done .ok{width:64px;height:64px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:0 auto 14px}
+  .done h2{margin:0 0 6px;font-size:22px}
+  .done p{color:var(--muted);margin:0 0 20px}
+  .ref{display:inline-block;font-family:ui-monospace,Consolas,monospace;background:var(--bg-soft);border-radius:6px;padding:4px 10px;font-size:13px;margin-bottom:20px}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .btn.ghost:hover{background:#f2f7ff}
+
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav><a href="index.html">Listing</a><a href="upload.html" class="active">Upload a bill</a></nav>
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 24 24"><path fill="#006aff" d="M12 2 1 11h3v10h6v-6h4v6h6V11h3z"/></svg>
+    HomeView
+  </div>
+  <nav><a href="#">Help</a><a href="#">Sign in</a></nav>
+</header>
+
+<main>
+  <div class="card">
+    <div id="formView">
+      <h1>Upload a past electricity bill</h1>
+      <p class="lede">Share one recent bill to help future renters see real energy costs. Your name, account number, and address are removed before anything is shown.</p>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a bill to upload">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#006aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+        <b>Drag your bill here</b> or <span class="linkish">browse files</span>
+        <div class="hint">PDF, JPG, PNG or HEIC · up to 10 MB</div>
+        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic" hidden>
+      </div>
+
+      <div class="file" id="fileRow">
+        <div class="doc" id="docExt">PDF</div>
+        <div class="info">
+          <div class="name" id="fileName"></div>
+          <div class="size" id="fileSize"></div>
+          <div class="bar"><span id="prog"></span></div>
+        </div>
+        <button class="x" id="removeBtn" aria-label="Remove file">×</button>
+      </div>
+
+      <div class="err" id="err"></div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>I'm the account holder (or have their permission), and I agree that anonymized usage and cost data from this bill may be used for energy estimates.</span>
+      </label>
+
+      <button class="btn" id="submitBtn" disabled>Upload securely</button>
+
+      <div class="secure">
+        <span>🔒 Encrypted in transit &amp; at rest</span>
+        <span>🛡 Personal info redacted</span>
+        <span>🗑 Delete anytime</span>
+      </div>
+    </div>
+
+    <div class="done" id="doneView">
+      <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7a3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Bill received</h2>
+      <p>Thanks! We'll remove personal details and add the usage data to this home's energy estimate.</p>
+      <div class="ref" id="refId"></div>
+      <button class="btn ghost" id="againBtn">Upload another bill</button>
+    </div>
+  </div>
+</main>
+
+<footer>Concept design. HomeView is a fictional brand. No files leave your browser on this demo page.</footer>
+
+<script>
+(function(){
+  const MAX = 10 * 1024 * 1024;
+  const OK_EXT = ["pdf","jpg","jpeg","png","heic"];
+  const $ = id => document.getElementById(id);
+  const drop = $("drop"), input = $("fileInput"), row = $("fileRow"), err = $("err"),
+        consent = $("consent"), submit = $("submitBtn");
+  let file = null;
+
+  const fmtSize = b => b < 1024*1024 ? (b/1024).toFixed(0)+" KB" : (b/1024/1024).toFixed(1)+" MB";
+  const showErr = m => { err.textContent = m; err.style.display = m ? "block" : "none"; };
+  const sync = () => { submit.disabled = !(file && consent.checked); };
+
+  function pick(f){
+    showErr("");
+    if(!f) return;
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    if(!OK_EXT.includes(ext)) return showErr("That file type isn't supported. Please upload a PDF, JPG, PNG or HEIC.");
+    if(f.size > MAX) return showErr("That file is larger than 10 MB. Try a smaller scan or a PDF export.");
+    if(f.size === 0) return showErr("That file appears to be empty.");
+    file = f;
+    $("fileName").textContent = f.name;
+    $("fileSize").textContent = fmtSize(f.size);
+    $("docExt").textContent = ext.toUpperCase();
+    $("prog").style.width = "0";
+    drop.style.display = "none";
+    row.style.display = "flex";
+    sync();
+  }
+
+  function reset(){
+    file = null; input.value = ""; consent.checked = false;
+    row.style.display = "none"; drop.style.display = "block";
+    showErr(""); sync();
+  }
+
+  drop.addEventListener("click", () => input.click());
+  drop.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); input.click(); } });
+  input.addEventListener("change", () => pick(input.files[0]));
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => {
+    const fs = e.dataTransfer.files;
+    if(fs.length > 1) return showErr("Please upload one bill at a time.");
+    pick(fs[0]);
+  });
+  $("removeBtn").addEventListener("click", reset);
+  consent.addEventListener("change", sync);
+
+  // Demo only: simulates an upload. A real build would POST the file over HTTPS
+  // to an authenticated endpoint that scans, encrypts and redacts it server-side.
+  submit.addEventListener("click", () => {
+    submit.disabled = true; submit.textContent = "Uploading…";
+    $("removeBtn").disabled = true; consent.disabled = true;
+    let p = 0;
+    const t = setInterval(() => {
+      p = Math.min(100, p + 8 + Math.random()*14);
+      $("prog").style.width = p + "%";
+      if(p >= 100){
+        clearInterval(t);
+        setTimeout(() => {
+          $("refId").textContent = "Ref " + Math.random().toString(36).slice(2,8).toUpperCase();
+          $("formView").style.display = "none";
+          $("doneView").style.display = "block";
+        }, 300);
+      }
+    }, 120);
+  });
+
+  $("againBtn").addEventListener("click", () => {
+    $("doneView").style.display = "none";
+    $("formView").style.display = "block";
+    submit.textContent = "Upload securely";
+    $("removeBtn").disabled = false; consent.disabled = false;
+    reset();
+  });
+})();
+</script>
+</body>
+</html>
