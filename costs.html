@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>57 Bishop Allen Dr APT 1R, Cambridge, MA 02139 | HomeView</title>
+<style>
+  :root{
+    --blue:#006aff; --blue-dark:#0d4599; --ink:#2a2a33; --muted:#596b82; --line:#d1d1d5;
+    --bg-soft:#f7f7f7; --green:#0a7a3e; --green-soft:#e6f4ec; --amber:#b35c00; --amber-soft:#fff4e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h2{font-size:22px;margin:0 0 16px;font-weight:700}
+  h3{font-size:17px;margin:20px 0 8px;font-weight:700}
+
+  /* Header */
+  header.site{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+  header nav{display:flex;gap:24px;font-size:15px;font-weight:600}
+  header nav a{color:var(--ink);white-space:nowrap}
+  @media (max-width:1000px){header nav{gap:14px;font-size:13px}}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--blue);letter-spacing:-.5px}
+  .mock-tag{font-size:11px;font-weight:700;background:#ffe9a8;color:#6b4e00;padding:2px 8px;border-radius:10px;margin-left:8px}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:12px 24px}
+  .topbar .actions{display:flex;gap:20px;font-weight:600}
+  .topbar .actions span{cursor:pointer;color:var(--ink)}
+
+  /* Gallery */
+  .gallery{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:6px;position:relative}
+  .ph{border-radius:2px;background-size:cover;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .ph.main{grid-row:1/3;border-radius:10px 0 0 10px}
+  .ph:nth-child(3){border-radius:0 10px 0 0}
+  .ph:nth-child(5){border-radius:0 0 10px 0}
+  .g1{background:linear-gradient(135deg,#c9b79c,#8a7357)}
+  .g2{background:linear-gradient(135deg,#e8e2d6,#b9ab94)}
+  .g3{background:linear-gradient(135deg,#d6dde3,#93a3b1)}
+  .g4{background:linear-gradient(135deg,#efe7da,#c7b59a)}
+  .g5{background:linear-gradient(135deg,#cfd8cf,#8fa18f)}
+  .photo-count{position:absolute;right:36px;bottom:12px;background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+  /* Layout */
+  .wrap{max-width:1280px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px}
+  section.block{border-top:1px solid var(--line);padding:28px 0}
+  section.block:first-child{border-top:none;padding-top:0}
+
+  .price{font-size:36px;font-weight:700;letter-spacing:-.5px}
+  .price small{font-size:15px;color:var(--muted);font-weight:400;display:block;margin-top:-4px}
+  .addr{font-size:17px;margin:8px 0 12px}
+  .stats{display:flex;gap:28px;align-items:flex-end}
+  .stats div{font-size:22px;font-weight:700;line-height:1.1}
+  .stats div span{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .chip{background:var(--bg-soft);border-radius:8px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
+  .chip svg{flex:none}
+
+  /* Energy snapshot (top) */
+  .energy-snap{margin-top:20px;grid-template-columns:1fr auto !important;border:1px solid #b7dfc6;background:linear-gradient(90deg,var(--green-soft),#f4fbf7);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+  .score{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--green) 0 72%,#cfe8d8 72% 100%);display:grid;place-items:center}
+  .score div{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--green);line-height:1}
+  .score div small{display:block;font-size:9px;font-weight:600;color:var(--muted)}
+  .energy-snap .t1{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.4px}
+  .energy-snap .t2{font-size:20px;font-weight:700}
+  .energy-snap .t3{font-size:13px;color:var(--muted)}
+  .energy-snap .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:12px;font-weight:600;background:#fff;border:1px solid #b7dfc6;color:var(--green);border-radius:20px;padding:2px 10px}
+  .energy-snap a{font-weight:700;white-space:nowrap}
+
+  .meta-row{display:flex;gap:16px;color:var(--muted);font-size:14px;margin:16px 0 4px}
+  .meta-row b{color:var(--ink)}
+
+  /* Facts */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .facts h4{font-size:15px;margin:16px 0 4px}
+  .facts ul{margin:0;padding-left:18px;font-size:14px}
+  .facts li{margin:2px 0}
+
+  /* Cost calculator */
+  .calc{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .calc .row{display:flex;justify-content:space-between;padding:14px 18px;border-top:1px solid #eee}
+  .calc .row:first-child{border-top:none}
+  .calc .hdr{background:var(--bg-soft);font-weight:700;font-size:14px}
+  .calc .hdr span{font-size:12px;font-weight:600;color:var(--muted)}
+  .calc .sub{font-size:12px;color:var(--muted)}
+  .calc .total{font-weight:700;font-size:16px}
+  .calc .energy-row{background:#f6fbf8}
+  .calc .energy-row .pill{font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:10px;padding:1px 8px;margin-left:6px}
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* Energy costs section */
+  .e-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .e-head p{margin:0;color:var(--muted);font-size:14px}
+  .badge-est{font-size:12px;font-weight:700;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:3px 10px;white-space:nowrap}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi .l{font-size:13px;color:var(--muted)}
+  .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:12px;color:var(--muted)}
+  .kpi.hl{border-color:var(--blue);background:#f2f7ff}
+
+  .e-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  .e-sub{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .e-sub .ctrl-card{margin-top:0}
+  @media (max-width:960px){.e-sub{grid-template-columns:1fr}}
+  .chart-card,.break-card,.ctrl-card{border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:400}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  #chart{width:100%;height:auto;display:block}
+  #chart text{font-size:11px;fill:var(--muted);font-family:inherit}
+  .bar:hover{opacity:.8}
+  #tip{position:fixed;pointer-events:none;background:#2a2a33;color:#fff;font-size:12px;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:50}
+
+  .brk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eee;font-size:14px}
+  .brk:first-of-type{border-top:none}
+  .brk .sw{width:10px;height:10px;border-radius:2px;flex:none}
+  .brk .nm{flex:1}
+  .brk .nm small{display:block;color:var(--muted);font-size:12px}
+  .brk .amt{font-weight:700;font-variant-numeric:tabular-nums}
+  .meter{height:8px;border-radius:4px;background:#eee;overflow:hidden;display:flex;margin:6px 0 4px}
+
+  .ctrl-card{margin-top:16px}
+  .ctrl{margin:10px 0}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+  .ctrl label output{color:var(--blue)}
+  input[type=range]{width:100%;accent-color:var(--blue)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+  .seg button{flex:1;border:0;background:#fff;padding:7px 0;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;border-left:1px solid var(--line)}
+  .seg button:first-child{border-left:0}
+  .seg button.on{background:var(--blue);color:#fff}
+
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .tipc{background:var(--bg-soft);border-radius:10px;padding:14px;font-size:13px}
+  .tipc b{display:block;font-size:14px;margin-bottom:4px}
+  .tipc .save{color:var(--green);font-weight:700}
+  details{margin-top:18px;font-size:13px;color:var(--muted)}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  details ul{padding-left:18px}
+
+  /* Sidebar */
+  aside .card{position:sticky;top:88px;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .btn{display:block;width:100%;text-align:center;padding:12px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--blue);margin-top:10px;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark)}
+  .btn.ghost{background:#fff;color:var(--blue)}
+  .side-energy{margin-top:16px;padding-top:14px;border-top:1px solid #eee;font-size:13px;color:var(--muted)}
+  .side-energy b{color:var(--ink)}
+
+  /* Neighborhood / schools */
+  .scores{display:flex;gap:32px}
+  .scores div b{font-size:24px}
+  .school{display:flex;gap:14px;align-items:center;padding:8px 0}
+  .school .r{width:40px;height:40px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;font-weight:700}
+
+  footer{background:var(--bg-soft);padding:32px 24px;text-align:center;font-size:12px;color:var(--muted);margin-top:40px}
+
+  @media (max-width:960px){
+    .wrap{grid-template-columns:1fr}
+    aside{display:none}
+    .e-grid,.kpis,.tips,.chips{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr;grid-template-rows:260px}
+    .gallery .ph:not(.main){display:none}
+    .ph.main{border-radius:10px}
+  }
+
+  /* Sample bill trigger + modal */
+  .bill-box{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+  .bill-box:hover,.bill-box:focus-visible{border-color:var(--blue);box-shadow:0 2px 8px rgba(0,106,255,.12);outline:none}
+  .bill-box .bi{width:42px;height:50px;border-radius:6px;background:#e8f1ff;display:grid;place-items:center;flex:none}
+  .bill-box .bt{flex:1}
+  .bill-box .bt b{display:block}
+  .bill-box .bt span{font-size:13px;color:var(--muted)}
+  .bill-box .go{color:var(--blue);font-weight:700;white-space:nowrap}
+
+  .modal{position:fixed;inset:0;background:rgba(20,24,32,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:100}
+  .modal.open{display:flex}
+  .modal-panel{background:#fff;border-radius:12px;max-width:760px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);position:relative}
+  .modal-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .modal-top b{font-size:16px}
+  .modal-top small{display:block;color:var(--muted);font-size:12px}
+  .modal-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 10px;border-radius:6px}
+  .modal-x:hover{background:#f0f0f0}
+
+  .invoice{margin:20px;border:1px solid #cfd6de;font-size:13px;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#1d2530}
+  .invoice::after{content:"SAMPLE";position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:110px;font-weight:900;color:rgba(0,0,0,.045);pointer-events:none;letter-spacing:8px}
+  .inv-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;background:#14365d;color:#fff}
+  .inv-logo{font-weight:900;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+  .inv-logo svg{flex:none}
+  .inv-head .meta{text-align:right;font-size:12px;line-height:1.6}
+  .inv-row{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #e1e6ec}
+  .inv-row > div{padding:14px 20px}
+  .inv-row > div + div{border-left:1px solid #e1e6ec}
+  .inv-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#5b6777;font-weight:700;margin-bottom:4px}
+  .redact{background:#111;color:transparent;border-radius:2px;user-select:none;padding:0 2px;display:inline-block;line-height:1.25}
+  .amount-due{font-size:28px;font-weight:800;color:#14365d}
+  .inv-table{width:100%;border-collapse:collapse}
+  .inv-table td,.inv-table th{padding:6px 20px;text-align:left;border-bottom:1px solid #eef1f4}
+  .inv-table th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#5b6777;background:#f5f7fa}
+  .inv-table td.n,.inv-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .inv-table tr.tot td{font-weight:800;border-bottom:0}
+  .inv-section{padding:14px 20px 6px;font-weight:800;color:#14365d;font-size:14px}
+  #usageChart{display:block;width:calc(100% - 40px);margin:0 20px 6px}
+  #usageChart text{font-size:10px;fill:#5b6777;font-family:Arial,sans-serif}
+  .inv-foot{padding:12px 20px;font-size:11px;color:#5b6777;background:#f5f7fa}
+  .modal-note{padding:0 20px 18px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav><a href="index.html">All versions</a><a href="#">Rent</a><a href="#">Buy</a><a href="#">Sell</a></nav>
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 24 24"><path fill="#006aff" d="M12 2 1 11h3v10h6v-6h4v6h6V11h3z"/></svg>
+    HomeView
+  </div>
+  <nav><a href="upload.html">Upload a bill</a><a href="#">Manage Rentals</a><a href="#">Advertise</a><a href="#">Help</a><a href="#">Sign in</a></nav>
+</header>
+
+<div class="topbar">
+  <a href="#">‹ Back to search</a>
+  <div class="actions"><span>♡ Save</span><span>⇪ Share</span><span>⊘ Hide</span><span>⋯ More</span></div>
+</div>
+
+<div class="gallery">
+  <div class="ph main g1">Living room</div>
+  <div class="ph g2">Eat-in kitchen</div>
+  <div class="ph g3">Bedroom</div>
+  <div class="ph g4">Bathroom</div>
+  <div class="ph g5">Exterior</div>
+  <div class="photo-count">▦ See all 18 photos</div>
+</div>
+
+<div class="wrap">
+<main>
+
+  <!-- OVERVIEW -->
+  <section class="block">
+    <div class="price">$3,650/mo<small>Total monthly price</small></div>
+    <div class="addr">57 Bishop Allen Dr, APT 1R, Cambridge, MA 02139</div>
+    <div class="stats">
+      <div>3<span>beds</span></div>
+      <div>1.5<span>baths</span></div>
+      <div>475<span>sqft</span></div>
+    </div>
+    <div class="note">This listing includes required monthly fees in the total monthly price. Price shown reflects the lease term provided. <a href="#">Learn more</a> | <a href="#cost-calculator">Cost calculator</a></div>
+
+    <!-- NEW: energy snapshot (top) -->
+    <div class="energy-snap" id="snap">
+      <div>
+        <div class="t1">⚡ Expected energy costs</div>
+        <div class="t2"><span id="snapMonthly">$138</span>/mo <span style="font-size:14px;font-weight:400;color:var(--muted)">est. average · not included in rent</span></div>
+        <div class="tags">
+          <span class="tag">All-electric</span>
+          <span class="tag">Heat pump heating</span>
+          <span class="tag">Window A/C</span>
+          <span class="tag">Winter peak ~<span id="snapPeak">$190</span></span>
+        </div>
+      </div>
+      <a href="#energy-costs">See breakdown ›</a>
+    </div>
+
+    <div class="chips">
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><path d="M3 10 12 3l9 7v11H3z"/></svg>Apartment</div>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Available now</div>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>No pets</div>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg>Air conditioner, window unit</div>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/></svg>In unit laundry</div>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2a33" stroke-width="2"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z"/></svg>Heat pump</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What's special</h2>
+    <p>Renovated townhouse style multi-family house. Walk to Central Square in 3 minutes. Living room, Eat-in kitchen has dishwasher. (Reference #181837)</p>
+    <div class="meta-row"><span><b>16 days</b> on HomeView</span>|<span><b>3</b> contacts</span></div>
+    <div class="note">Last checked: 6 hours ago · Listing updated: November 12, 2026 at 12:21am</div>
+    <div class="note">Listed by management company · Armando Kulli</div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="block">
+    <h2>Facts &amp; features</h2>
+    <div class="facts">
+      <div>
+        <h4>Bedrooms &amp; bathrooms</h4>
+        <ul><li>Bedrooms: 3</li><li>Bathrooms: 2</li><li>Full bathrooms: 1</li><li>1/2 bathrooms: 1</li></ul>
+        <h4>Heating</h4><ul><li>Heat Pump</li></ul>
+        <h4>Cooling</h4><ul><li>Air Conditioner, Window Unit</li></ul>
+        <h4>Appliances</h4><ul><li>Included: Dishwasher, Dryer, Freezer, Oven, Refrigerator, Washer</li><li>Laundry: In Unit</li></ul>
+      </div>
+      <div>
+        <h4>Features</h4><ul><li>Flooring: Hardwood</li></ul>
+        <h4>Interior area</h4><ul><li>Total interior livable area: 475 sqft</li></ul>
+        <h4>Parking</h4><ul><li>Details: Contact manager</li></ul>
+        <h4>Type &amp; style</h4><ul><li>Home type: Apartment</li></ul>
+        <h4>Financial &amp; listing details</h4><ul><li>Lease term: 1 Year</li><li>Pets allowed: No</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEIGHBORHOOD -->
+  <section class="block">
+    <h2>Neighborhood: The Port - Area 4</h2>
+    <div class="scores">
+      <div><b>99</b>/100<br><small>Walk Score® · Walker's Paradise</small></div>
+      <div><b>70</b>/100<br><small>Transit Score® · Excellent Transit</small></div>
+      <div><b>99</b>/100<br><small>Bike Score® · Biker's Paradise</small></div>
+    </div>
+    <h3>Nearby schools</h3>
+    <div class="school"><div class="r">6</div><div><b>Fletcher/Maynard Academy</b><br><small>Grades: PK-5 · 0.3 mi</small></div></div>
+    <div class="school"><div class="r">9</div><div><b>The Amigos School</b><br><small>Grades: PK-8 · 0.5 mi</small></div></div>
+    <div class="school"><div class="r">8</div><div><b>Cambridge Rindge and Latin School</b><br><small>Grades: 9-12 · 0.9 mi</small></div></div>
+  </section>
+
+  <!-- COST CALCULATOR -->
+  <section class="block" id="cost-calculator">
+    <h2>Cost calculator</h2>
+    <div class="calc">
+      <div class="row hdr">Monthly costs <span>Required</span></div>
+      <div class="row"><div>Rent<div class="sub">Based on a 12-month lease and includes fixed, required monthly fees</div></div><div>$3,650</div></div>
+      <div class="row energy-row"><div>Est. energy (electric)<span class="pill">NEW</span><div class="sub">Paid separately to utility · <a href="#energy-costs">see estimate</a></div></div><div id="calcEnergy">$138</div></div>
+      <div class="row total"><div>Est. total monthly cost</div><div id="calcTotal">$3,788</div></div>
+      <div class="row hdr">Move-in costs <span>Required</span></div>
+      <div class="row"><div>Application fee</div><div>$0</div></div>
+      <div class="row total"><div>Est. move-in cost</div><div><a href="#">Contact</a></div></div>
+    </div>
+    <div class="disclaimer">All pricing and fees information is provided by the housing provider. Energy estimates are modeled by HomeView and are not provided by the housing provider.</div>
+  </section>
+
+  <!-- NEW: EXPECTED ENERGY COSTS -->
+  <section class="block" id="energy-costs">
+    <div class="e-head">
+      <div>
+        <h2 style="margin-bottom:4px">Expected energy costs</h2>
+        <p>Modeled for this 475 sqft all-electric apartment using local weather, utility rates and its listed equipment.</p>
+      </div>
+      <span class="badge-est">Estimate</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi hl"><div class="l">Avg. monthly energy</div><div class="v" id="kMonthly">$138</div><div class="s">≈ <span id="kPct">3.8</span>% of rent</div></div>
+      <div class="kpi"><div class="l">Annual energy cost</div><div class="v" id="kAnnual">$1,656</div><div class="s"><span id="kKwh">4,800</span> kWh / year</div></div>
+      <div class="kpi"><div class="l">vs. similar Cambridge rentals</div><div class="v" id="kCompare" style="color:var(--green)">−18%</div><div class="s">Compared to gas/oil-heated units this size</div></div>
+    </div>
+
+    <button class="bill-box" id="openBill" aria-haspopup="dialog">
+      <span class="bi"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#006aff" stroke-width="2"><path d="M2 1h12l6 6v18H2z"/><path d="M6 12h10M6 16h10M6 20h6"/></svg></span>
+      <span class="bt"><b>See a sample bill from this unit</b><span>12 months of past electricity use · personal info blacked out</span></span>
+      <span class="go">View bill ›</span>
+    </button>
+
+    <div class="e-grid">
+      <div class="chart-card">
+        <div class="card-title">Estimated monthly bill
+          <div class="legend"><span><i style="background:#ff7a45"></i>Heating</span><span><i style="background:#3b9cff"></i>Cooling</span><span><i style="background:#8b97a8"></i>Everyday use</span></div>
+        </div>
+        <svg id="chart" viewBox="0 0 820 240" role="img" aria-label="Monthly energy cost chart"></svg>
+      </div>
+
+      <div class="e-sub">
+        <div class="break-card">
+          <div class="card-title">Where the money goes <span style="font-weight:400;color:var(--muted)">per year</span></div>
+          <div class="meter" id="meter"></div>
+          <div id="breakdown"></div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="card-title">Adjust the estimate</div>
+          <div class="ctrl">
+            <label>Electricity rate <output id="rateOut">$0.32/kWh</output></label>
+            <input type="range" id="rate" min="0.20" max="0.45" step="0.01" value="0.32">
+          </div>
+          <div class="ctrl">
+            <label>Winter thermostat <output id="tempOut">68°F</output></label>
+            <input type="range" id="temp" min="62" max="74" step="1" value="68">
+          </div>
+          <div class="ctrl">
+            <label>Household usage</label>
+            <div class="seg" id="usage">
+              <button data-v="0.75">Light</button><button data-v="1" class="on">Typical</button><button data-v="1.3">Heavy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <div class="tipc"><b>Lower the heat pump 2°F at night</b>Heat pumps run most efficiently on steady, moderate settings. <span class="save">Save ~$40/yr</span></div>
+      <div class="tipc"><b>Wash laundry in cold water</b>Water heating is most of a washer's energy use. <span class="save">Save ~$35/yr</span></div>
+      <div class="tipc"><b>Ask about Mass Save® programs</b>Free energy assessments and rebates for renters &amp; landlords. <span class="save">Varies</span></div>
+    </div>
+
+    <details>
+      <summary>How we estimate energy costs</summary>
+      <ul>
+        <li>Assumes all-electric service (heat pump heating, window A/C, electric appliances and in-unit laundry). Hot water is assumed to be supplied by the building.</li>
+        <li>Heating and cooling are modeled from typical Boston-area heating/cooling degree days and a heat pump seasonal efficiency (COP ≈ 2.5).</li>
+        <li>Rate reflects an approximate all-in residential electricity price (supply + delivery) plus a ~$10/mo fixed customer charge.</li>
+        <li>Actual costs depend on occupants, habits, weather, and the unit's insulation. Confirm with the property manager or ask for 12 months of utility history.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>Price history</h2>
+    <div class="calc">
+      <div class="row hdr"><span style="flex:1;color:var(--ink)">Date</span><span style="flex:1;color:var(--ink)">Event</span><span style="color:var(--ink)">Price</span></div>
+      <div class="row"><span style="flex:1">11/11/2026</span><span style="flex:1">Listed for rent</span><span>$3,650 <small style="color:var(--muted)">+37.7%</small></span></div>
+      <div class="row"><span style="flex:1">3/19/2026</span><span style="flex:1">Listing removed</span><span>$2,650</span></div>
+      <div class="row"><span style="flex:1">3/4/2026</span><span style="flex:1">Listed for rent</span><span>$2,650 <small style="color:var(--muted)">+12.8%</small></span></div>
+      <div class="row"><span style="flex:1">5/14/2025</span><span style="flex:1">Listed for rent</span><span>$2,350 <small style="color:var(--muted)">+11.9%</small></span></div>
+    </div>
+  </section>
+
+</main>
+
+<aside>
+  <div class="card">
+    <div style="font-size:22px;font-weight:700">$3,650<span style="font-size:14px;font-weight:400">/mo</span></div>
+    <div style="font-size:13px;color:var(--muted)">3 bd · 1.5 ba · 475 sqft</div>
+    <button class="btn primary">Request a tour</button>
+    <button class="btn ghost">Contact manager</button>
+    <button class="btn ghost">Apply now</button>
+    <div class="side-energy">⚡ <b>+ <span id="sideEnergy">$138</span>/mo</b> est. energy · <a href="#energy-costs">details</a></div>
+  </div>
+</aside>
+</div>
+
+<div class="modal" id="billModal" role="dialog" aria-modal="true" aria-labelledby="billTitle">
+  <div class="modal-panel">
+    <div class="modal-top">
+      <div><b id="billTitle">Sample electricity bill</b><small>Shared by a previous tenant · account details redacted</small></div>
+      <button class="modal-x" id="closeBill" aria-label="Close">×</button>
+    </div>
+    <div class="invoice">
+      <div class="inv-head">
+        <div class="inv-logo"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#ffc83d" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>NorthBay Electric</div>
+        <div class="meta">Bill date: Nov 21, 2026<br>Service period: Oct 21 – Nov 19, 2026<br>Page 1 of 2</div>
+      </div>
+      <div class="inv-row">
+        <div>
+          <div class="inv-label">Account holder</div>
+          <span class="redact">Firstname Lastname</span>
+          <div class="inv-label" style="margin-top:10px">Account number</div>
+          <span class="redact">0000 000 0000</span>
+          <div class="inv-label" style="margin-top:10px">Mailing address</div>
+          <span class="redact">00 Street Name Rd</span><br><span class="redact">City, ST 00000</span>
+        </div>
+        <div>
+          <div class="inv-label">Service address</div>
+          57 Bishop Allen Dr, Apt 1R<br>Cambridge, MA 02139
+          <div class="inv-label" style="margin-top:10px">Meter number</div>
+          <span class="redact">0000000</span>
+          <div class="inv-label" style="margin-top:10px">Rate</div>
+          R-1 Residential · Basic Service
+        </div>
+      </div>
+      <div class="inv-row">
+        <div>
+          <div class="inv-label">Amount due</div>
+          <div class="amount-due" id="invDue">$0.00</div>
+          Due by Dec 15, 2026
+        </div>
+        <div>
+          <div class="inv-label">Account summary</div>
+          <table class="inv-table" style="margin:0 -20px;width:calc(100% + 40px)">
+            <tr><td>Previous balance</td><td class="n" id="invPrev"></td></tr>
+            <tr><td>Payment received · thank you</td><td class="n" id="invPaid"></td></tr>
+            <tr><td>Current charges</td><td class="n" id="invCur"></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="inv-section">Current charges · <span id="invKwh"></span> kWh</div>
+      <table class="inv-table" id="invCharges"></table>
+      <div class="inv-section">Your usage · last 12 months</div>
+      <svg id="usageChart" viewBox="0 0 680 150" role="img" aria-label="Monthly kWh for the last 12 months"></svg>
+      <table class="inv-table" id="invHistory"></table>
+      <div class="inv-foot">Avg. daily use this period: <span id="invDaily"></span> kWh · 12-month total: <span id="invYear"></span> kWh · 12-month cost: <span id="invYearCost"></span></div>
+    </div>
+    <div class="modal-note">This is an illustrative sample. NorthBay Electric is a fictional utility; usage figures match this listing's energy estimate.</div>
+  </div>
+</div>
+
+<div id="tip"></div>
+<footer>This is a design mockup for demonstration purposes. HomeView is a fictional brand. Listing facts are for illustration only.</footer>
+
+<script>
+(function(){
+  const RENT = 3650, FIXED = 10, COP_BASE_KWH_HEAT = 1400, COOL_KWH = 400, BASE_KWH = 3000;
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const heatShare = [.20,.16,.14,.08,.03,0,0,0,.01,.07,.13,.18];
+  const coolShare = [0,0,0,0,.02,.18,.38,.32,.10,0,0,0];
+  const baseShare = [1.06,1.0,1.0,.96,.95,.96,1.0,1.0,.95,.97,1.02,1.13].map(x=>x/12);
+  const C = {heat:"#ff7a45", cool:"#3b9cff", base:"#8b97a8"};
+  const state = {rate:.32, temp:68, usage:1};
+  const $ = id => document.getElementById(id);
+  const fmt = n => "$" + Math.round(n).toLocaleString();
+
+  function model(){
+    // ~3% heating energy per °F of setpoint change
+    const heatKwh = COP_BASE_KWH_HEAT * (1 + (state.temp - 68) * 0.03);
+    const coolKwh = COOL_KWH * (0.8 + 0.2*state.usage);
+    const baseKwh = BASE_KWH * state.usage;
+    const m = months.map((_,i)=>({
+      heat: heatKwh*heatShare[i]*state.rate,
+      cool: coolKwh*coolShare[i]*state.rate,
+      base: baseKwh*baseShare[i]*state.rate + FIXED
+    }));
+    const annual = m.reduce((s,x)=>s+x.heat+x.cool+x.base,0);
+    return {m, annual, kwh: heatKwh+coolKwh+baseKwh, heatKwh, coolKwh, baseKwh};
+  }
+
+  function drawChart(r){
+    const svg = $("chart"), W=820,H=240,pl=40,pr=8,pt=10,pb=24;
+    const totals = r.m.map(x=>x.heat+x.cool+x.base);
+    const max = Math.ceil(Math.max(...totals,200)/50)*50;
+    const bw = (W-pl-pr)/12, y = v => pt + (H-pt-pb)*(1-v/max);
+    let s = "";
+    for(let v=0; v<=max; v+=50){
+      s += `<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/>`;
+      s += `<text x="${pl-6}" y="${y(v)+4}" text-anchor="end">$${v}</text>`;
+    }
+    r.m.forEach((x,i)=>{
+      const x0 = pl + i*bw + bw*.18, w = bw*.64;
+      let acc = 0;
+      [["base",x.base],["heat",x.heat],["cool",x.cool]].forEach(([k,v])=>{
+        if(v<=0) return;
+        const yTop = y(acc+v), h = y(acc)-yTop;
+        s += `<rect class="bar" data-i="${i}" x="${x0}" y="${yTop}" width="${w}" height="${Math.max(h,0)}" fill="${C[k]}" rx="1.5"/>`;
+        acc += v;
+      });
+      s += `<text x="${x0+w/2}" y="${H-6}" text-anchor="middle">${months[i]}</text>`;
+    });
+    svg.innerHTML = s;
+    const tip = $("tip");
+    svg.querySelectorAll(".bar").forEach(b=>{
+      b.addEventListener("mousemove",e=>{
+        const x = r.m[+b.dataset.i];
+        tip.innerHTML = `<b>${months[+b.dataset.i]}: ${fmt(x.heat+x.cool+x.base)}</b><br>Heating ${fmt(x.heat)} · Cooling ${fmt(x.cool)} · Everyday ${fmt(x.base)}`;
+        tip.style.left = (e.clientX+12)+"px"; tip.style.top = (e.clientY-40)+"px"; tip.style.opacity = 1;
+      });
+      b.addEventListener("mouseleave",()=>tip.style.opacity=0);
+    });
+    return Math.max(...totals);
+  }
+
+  function render(){
+    const r = model(), monthly = r.annual/12;
+    const peak = drawChart(r);
+    const heatC = r.heatKwh*state.rate, coolC = r.coolKwh*state.rate, baseC = r.baseKwh*state.rate, fixedC = FIXED*12;
+    const items = [
+      ["Heating","Heat pump", heatC, C.heat],
+      ["Cooling","Window A/C units", coolC, C.cool],
+      ["Everyday use","Appliances, laundry, lighting, electronics", baseC, C.base],
+      ["Fixed utility charge","Monthly customer charge", fixedC, "#c9ced6"]
+    ];
+    $("breakdown").innerHTML = items.map(([n,d,v,c])=>`<div class="brk"><span class="sw" style="background:${c}"></span><span class="nm">${n}<small>${d}</small></span><span class="amt">${fmt(v)}</span></div>`).join("");
+    $("meter").innerHTML = items.map(([,,v,c])=>`<span style="width:${v/r.annual*100}%;background:${c}"></span>`).join("");
+
+    const mm = fmt(monthly);
+    ["snapMonthly","calcEnergy","sideEnergy","kMonthly"].forEach(id=>$(id).textContent = mm);
+    $("snapPeak").textContent = fmt(peak);
+    $("calcTotal").textContent = fmt(RENT + Math.round(monthly));
+    $("kAnnual").textContent = fmt(r.annual);
+    $("kKwh").textContent = (Math.round(r.kwh/10)*10).toLocaleString();
+    $("kPct").textContent = (monthly/RENT*100).toFixed(1);
+    // comparison vs. typical fossil-heated unit of this size (~$170/mo at baseline)
+    const diff = Math.round((monthly/170 - 1)*100);
+    $("kCompare").textContent = (diff<=0?"−":"+") + Math.abs(diff) + "%";
+    $("kCompare").style.color = diff<=0 ? "var(--green)" : "var(--amber)";
+    $("rateOut").textContent = "$" + state.rate.toFixed(2) + "/kWh";
+    $("tempOut").textContent = state.temp + "°F";
+  }
+
+  $("rate").addEventListener("input",e=>{state.rate=+e.target.value;render();});
+  $("temp").addEventListener("input",e=>{state.temp=+e.target.value;render();});
+  $("usage").addEventListener("click",e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    [...$("usage").children].forEach(x=>x.classList.toggle("on",x===b));
+    state.usage = +b.dataset.v; render();
+  });
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  const SUPPLY = 0.1585, DELIVERY = 0.1615, CUST = 10.00;
+  const hist = [["Dec '25",535],["Jan '26",545],["Feb",474],["Mar",446],["Apr",352],["May",288],["Jun",312],["Jul",402],["Aug",378],["Sep",292],["Oct",341],["Nov",437]];
+  const money = n => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const cost = k => k*(SUPPLY+DELIVERY) + CUST;
+  const $ = id => document.getElementById(id);
+  const cur = hist[hist.length-1][1], prevAmt = cost(hist[hist.length-2][1]), curAmt = cost(cur);
+
+  $("invKwh").textContent = cur;
+  $("invPrev").textContent = money(prevAmt);
+  $("invPaid").textContent = "−" + money(prevAmt);
+  $("invCur").textContent = money(curAmt);
+  $("invDue").textContent = money(curAmt);
+  const lines = [
+    ["Delivery services", "", ""],
+    ["Customer charge", "", CUST],
+    ["Distribution", cur + " kWh × $0.1102", cur*0.1102],
+    ["Transmission", cur + " kWh × $0.0398", cur*0.0398],
+    ["Energy efficiency & renewables", cur + " kWh × $0.0115", cur*0.0115],
+    ["Supply services (Basic Service)", "", ""],
+    ["Generation", cur + " kWh × $" + SUPPLY.toFixed(4), cur*SUPPLY]
+  ];
+  $("invCharges").innerHTML = lines.map(([a,b,v]) => v === "" ?
+      `<tr><th colspan="3">${a}</th></tr>` :
+      `<tr><td>${a}</td><td style="color:#5b6777">${b}</td><td class="n">${money(v)}</td></tr>`).join("")
+    + `<tr class="tot"><td>Total current charges</td><td></td><td class="n">${money(curAmt)}</td></tr>`;
+
+  const max = 600, W = 680, H = 150, pl = 34, pb = 20, bw = (W-pl)/12;
+  let s = "";
+  [0,200,400,600].forEach(v => { const y = (H-pb) - v/max*(H-pb-8);
+    s += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#eef1f4"/><text x="${pl-5}" y="${y+3}" text-anchor="end">${v}</text>`; });
+  hist.forEach(([m,k],i) => { const h = k/max*(H-pb-8), x = pl + i*bw + bw*.2;
+    s += `<rect x="${x}" y="${H-pb-h}" width="${bw*.6}" height="${h}" fill="${i===hist.length-1?'#14365d':'#9db3cc'}"><title>${m}: ${k} kWh</title></rect>`;
+    s += `<text x="${x+bw*.3}" y="${H-6}" text-anchor="middle">${m}</text>`; });
+  $("usageChart").innerHTML = s;
+
+  $("invHistory").innerHTML = `<tr><th>Month</th><th class="n">kWh</th><th class="n">Amount</th></tr>` +
+    hist.map(([m,k]) => `<tr><td>${m}</td><td class="n">${k}</td><td class="n">${money(cost(k))}</td></tr>`).join("");
+  const yr = hist.reduce((a,[,k]) => a+k, 0);
+  $("invYear").textContent = yr.toLocaleString();
+  $("invYearCost").textContent = money(hist.reduce((a,[,k]) => a+cost(k), 0));
+  $("invDaily").textContent = (cur/30).toFixed(1);
+
+  const modal = $("billModal"), opener = $("openBill");
+  const open = () => { modal.classList.add("open"); document.body.style.overflow = "hidden"; $("closeBill").focus(); };
+  const close = () => { modal.classList.remove("open"); document.body.style.overflow = ""; opener.focus(); };
+  opener.addEventListener("click", open);
+  $("closeBill").addEventListener("click", close);
+  modal.addEventListener("click", e => { if(e.target === modal) close(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && modal.classList.contains("open")) close(); });
+})();
+</script>
+</body>
+</html>

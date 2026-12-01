@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a Utility Bill – Renter Energy Disclosure | City of Riverton</title>
+<style>
+  :root{--navy:#0b2a4a;--navy2:#123a63;--teal:#0f7c8c;--ink:#1f2933;--muted:#52606d;--line:#cbd2d9;--soft:#f0f4f8;--red:#b42318;--red-soft:#fef3f2;--green:#027a48;--green-soft:#ecfdf3;--focus:#ffbf47}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans Pro","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff}
+  a{color:#0b5cad}
+  a:focus,button:focus,input:focus,select:focus,.drop:focus{outline:3px solid var(--focus);outline-offset:2px}
+
+  .util{background:#071d33;color:#c9d6e3;font-size:13px}
+  .util .in{max-width:1180px;margin:0 auto;padding:6px 24px;display:flex;justify-content:space-between}
+  .util a{color:#c9d6e3;text-decoration:none;margin-left:18px}
+
+  .mast{background:var(--navy);color:#fff}
+  .mast .in{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+  .seal{width:54px;height:54px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;background:var(--navy2)}
+  .brand b{display:block;font-size:24px;letter-spacing:.2px;font-family:Georgia,"Times New Roman",serif;font-weight:700}
+  .brand small{font-size:13px;color:#c9d6e3;letter-spacing:1.5px;text-transform:uppercase}
+  .search{display:flex}
+  .search input{border:0;padding:10px 12px;font:inherit;font-size:15px;width:240px;border-radius:4px 0 0 4px}
+  .search button{border:0;background:var(--teal);color:#fff;padding:0 14px;border-radius:0 4px 4px 0;cursor:pointer}
+
+  .mainnav{background:var(--navy2)}
+  .mainnav .in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:4px}
+  .mainnav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 16px;display:block}
+  .mainnav a:hover{background:rgba(255,255,255,.1)}
+
+  .hero{background:linear-gradient(90deg,var(--teal),#13607a);color:#fff}
+  .hero .in{max-width:1180px;margin:0 auto;padding:28px 24px}
+  .crumbs{font-size:14px;margin-bottom:8px}
+  .crumbs a{color:#e0f2f5}
+  .hero h1{margin:0;font-size:34px;font-family:Georgia,"Times New Roman",serif;font-weight:700}
+  .hero p{margin:6px 0 0;color:#e0f2f5;max-width:720px}
+
+  .page{max-width:1180px;margin:0 auto;padding:32px 24px 56px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+  .side h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 10px}
+  .side a{display:block;padding:8px 12px;border-left:4px solid transparent;text-decoration:none;color:var(--ink);font-size:15px}
+  .side a.on{border-left-color:var(--teal);background:var(--soft);font-weight:700}
+  .side .contact{margin-top:24px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+  .notice{border-left:6px solid var(--teal);background:var(--soft);padding:14px 18px;margin-bottom:24px;font-size:15px}
+  form{max-width:680px}
+  fieldset{border:0;padding:0;margin:0 0 26px}
+  legend{font-size:22px;font-weight:700;font-family:Georgia,"Times New Roman",serif;margin-bottom:6px}
+  .step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-family:inherit;margin-right:8px;vertical-align:3px}
+  label.f{display:block;font-weight:700;margin:14px 0 4px}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 6px}
+  input[type=text],select{width:100%;padding:10px 12px;font:inherit;border:2px solid #7b8794;border-radius:2px;background:#fff}
+  .grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+  .radios{display:flex;gap:22px;margin-top:6px}
+  .radios label{display:flex;gap:8px;align-items:center;font-weight:400}
+  .radios input{width:20px;height:20px;accent-color:var(--navy)}
+
+  .drop{border:2px dashed #7b8794;background:#fafbfc;padding:28px;text-align:center;cursor:pointer;border-radius:2px}
+  .drop.over{border-color:var(--teal);background:#e6f4f6}
+  .drop b{color:#0b5cad;text-decoration:underline}
+  .file{display:none;align-items:center;gap:14px;border:2px solid var(--line);padding:12px 16px}
+  .file .info{flex:1;min-width:0}
+  .file .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file small{color:var(--muted)}
+  .linkbtn{border:0;background:none;color:#0b5cad;text-decoration:underline;font:inherit;cursor:pointer}
+  .bar{height:6px;background:#e4e7eb;margin-top:6px}
+  .bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .15s}
+
+  .err{display:none;border-left:6px solid var(--red);background:var(--red-soft);color:var(--red);padding:10px 14px;margin-top:10px;font-size:15px}
+  .check{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+  .check input{width:22px;height:22px;margin-top:3px;accent-color:var(--navy);flex:none}
+
+  .submit{background:var(--navy);color:#fff;border:0;padding:14px 28px;font:inherit;font-weight:700;font-size:18px;cursor:pointer;border-radius:2px}
+  .submit:hover:not(:disabled){background:#071d33}
+  .submit:disabled{background:#9aa5b1;cursor:not-allowed}
+  .privacy{font-size:14px;color:var(--muted);margin-top:16px;max-width:680px}
+
+  .done{display:none;max-width:680px}
+  .done .box{border-left:6px solid var(--green);background:var(--green-soft);padding:20px 22px}
+  .done h2{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;color:var(--green)}
+  .conf{font-family:ui-monospace,Consolas,monospace;font-size:18px;font-weight:700}
+
+  footer{background:var(--navy);color:#c9d6e3;font-size:14px}
+  footer .in{max-width:1180px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:#fff}
+
+  @media (max-width:860px){.page{grid-template-columns:1fr}.side{display:none}.search{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="in"><span>City of Riverton · Concept site</span><span><a href="index.html">All versions</a><a href="#">Translate</a><a href="#">311 Requests</a></span></div></div>
+
+<div class="mast"><div class="in">
+  <a class="brand" href="#">
+    <span class="seal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 20h18M5 20V10M19 20V10M9 20v-6h6v6M2 10l10-6 10 6"/></svg></span>
+    <span><b>City of Riverton</b><small>Community Development</small></span>
+  </a>
+  <form class="search" role="search" onsubmit="return false"><input type="text" placeholder="Search" aria-label="Search"><button aria-label="Submit search">⌕</button></form>
+</div></div>
+
+<nav class="mainnav"><div class="in">
+  <a href="#">Residents</a><a href="#">Services</a><a href="#">Departments</a><a href="#">Government</a><a href="#">Climate &amp; Energy</a>
+</div></nav>
+
+<div class="hero"><div class="in">
+  <div class="crumbs"><a href="#">Home</a> › <a href="#">Climate &amp; Energy</a> › <a href="#">Renter Energy Disclosure</a></div>
+  <h1>Submit a Past Utility Bill</h1>
+  <p>Help the City publish accurate energy cost information for rental units. Submissions are confidential and personal details are removed.</p>
+</div></div>
+
+<div class="page">
+  <aside class="side">
+    <h2>Renter Energy Disclosure</h2>
+    <a href="#">Program overview</a>
+    <a href="#" class="on">Submit a utility bill</a>
+    <a href="#">Look up a unit's energy use</a>
+    <a href="#">Frequently asked questions</a>
+    <div class="contact"><b>Questions?</b><br>Community Development Dept.<br>energy@riverton.example<br>(555) 010-0100</div>
+  </aside>
+
+  <main>
+    <div id="formView">
+      <div class="notice"><b>Before you start:</b> have one recent electricity or gas bill for your unit as a PDF or photo. This takes about 2 minutes.</div>
+
+      <form id="billForm" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span>Your rental unit</legend>
+          <label class="f" for="street">Street address</label>
+          <input type="text" id="street" autocomplete="off" value="57 Bishop Allen Dr">
+          <div class="grid2">
+            <div><label class="f" for="unit">Unit / apartment</label><input type="text" id="unit" autocomplete="off" value="1R"></div>
+            <div><label class="f" for="zip">ZIP code</label><input type="text" id="zip" inputmode="numeric" maxlength="5" autocomplete="off" value="02139"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span>Bill type</legend>
+          <div class="radios">
+            <label><input type="radio" name="type" value="electric" checked> Electricity</label>
+            <label><input type="radio" name="type" value="gas"> Natural gas</label>
+            <label><input type="radio" name="type" value="oil"> Heating oil</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">3</span>Upload your bill</legend>
+          <p class="hint">PDF, JPG, PNG or HEIC, up to 10 MB. One bill per submission.</p>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a bill file">
+            Drag and drop your file here, or <b>choose a file</b>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.heic" hidden>
+          </div>
+          <div class="file" id="fileRow">
+            <svg width="28" height="34" viewBox="0 0 22 26" fill="none" stroke="#0b2a4a" stroke-width="2"><path d="M2 1h12l6 6v18H2z"/></svg>
+            <div class="info"><div class="nm" id="fileName"></div><small id="fileSize"></small><div class="bar"><span id="prog"></span></div></div>
+            <button type="button" class="linkbtn" id="removeBtn">Remove</button>
+          </div>
+          <div class="err" id="err" role="alert"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">4</span>Confirm</legend>
+          <label class="check"><input type="checkbox" id="c1"><span>I am the account holder for this bill, or I have the account holder's permission to submit it.</span></label>
+          <label class="check"><input type="checkbox" id="c2"><span>I understand the City will remove names, account numbers and mailing addresses, and may publish anonymized energy use and cost for this unit.</span></label>
+        </fieldset>
+
+        <button type="submit" class="submit" id="submitBtn" disabled>Submit bill</button>
+      </form>
+
+      <p class="privacy">Files are sent over an encrypted connection and stored encrypted. Only Community Development staff can view original bills, which are deleted 90 days after processing. <a href="#">Privacy policy</a></p>
+    </div>
+
+    <div class="done" id="doneView" tabindex="-1">
+      <div class="box">
+        <h2>Thank you, your bill was submitted</h2>
+        <p style="margin:0 0 10px">Confirmation number</p>
+        <div class="conf" id="confNo"></div>
+        <p style="margin:14px 0 0">Staff will review your submission within 10 business days. Anonymized results will appear on the unit's energy page.</p>
+      </div>
+      <p><button class="linkbtn" id="againBtn">Submit another bill</button></p>
+    </div>
+  </main>
+</div>
+
+<footer><div class="in">
+  <div><b style="color:#fff">City of Riverton</b><br>Community Development Department<br>Concept design · Riverton is a fictional city. No files leave your browser on this page.</div>
+  <div><a href="#">Accessibility</a> · <a href="#">Privacy</a> · <a href="#">Contact</a></div>
+</div></footer>
+
+<script>
+(function(){
+  const MAX = 10*1024*1024, OK = ["pdf","jpg","jpeg","png","heic"];
+  const $ = id => document.getElementById(id);
+  const drop = $("drop"), input = $("fileInput"), row = $("fileRow"), err = $("err"), submit = $("submitBtn");
+  let file = null;
+  const showErr = m => { err.textContent = m; err.style.display = m ? "block" : "none"; };
+  const ready = () => file && $("c1").checked && $("c2").checked && $("street").value.trim() && /^\d{5}$/.test($("zip").value);
+  const sync = () => { submit.disabled = !ready(); };
+  const size = b => b < 1048576 ? Math.round(b/1024)+" KB" : (b/1048576).toFixed(1)+" MB";
+
+  function pick(f){
+    showErr(""); if(!f) return;
+    const ext = (f.name.split(".").pop()||"").toLowerCase();
+    if(!OK.includes(ext)) return showErr("This file type is not accepted. Upload a PDF, JPG, PNG or HEIC file.");
+    if(f.size > MAX) return showErr("This file is larger than 10 MB.");
+    if(f.size === 0) return showErr("This file is empty.");
+    file = f; $("fileName").textContent = f.name; $("fileSize").textContent = size(f.size);
+    $("prog").style.width = "0"; drop.style.display = "none"; row.style.display = "flex"; sync();
+  }
+  function clearFile(){ file = null; input.value = ""; row.style.display = "none"; drop.style.display = "block"; sync(); }
+
+  drop.addEventListener("click", () => input.click());
+  drop.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } });
+  input.addEventListener("change", () => pick(input.files[0]));
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { if(e.dataTransfer.files.length > 1) return showErr("Please submit one bill at a time."); pick(e.dataTransfer.files[0]); });
+  $("removeBtn").addEventListener("click", clearFile);
+  ["c1","c2","street","zip"].forEach(id => $(id).addEventListener("input", sync));
+  ["c1","c2"].forEach(id => $(id).addEventListener("change", sync));
+
+  // Demo only: simulates the upload; nothing is sent.
+  $("billForm").addEventListener("submit", e => {
+    e.preventDefault(); if(!ready()) return;
+    submit.disabled = true; submit.textContent = "Submitting…";
+    let p = 0; const t = setInterval(() => {
+      p = Math.min(100, p + 10 + Math.random()*15); $("prog").style.width = p + "%";
+      if(p >= 100){ clearInterval(t);
+        $("confNo").textContent = "RED-" + new Date().getFullYear() + "-" + Math.floor(100000 + Math.random()*900000);
+        $("formView").style.display = "none"; $("doneView").style.display = "block"; $("doneView").focus(); }
+    }, 120);
+  });
+  $("againBtn").addEventListener("click", () => {
+    $("doneView").style.display = "none"; $("formView").style.display = "block";
+    submit.textContent = "Submit bill"; $("c1").checked = $("c2").checked = false; clearFile();
+  });
+})();
+</script>
+</body>
+</html>
